@@ -1,0 +1,130 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Security Incident System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="background"></div>
+
+    <div class="container">
+        <header>
+            <div>
+                <h1>Cyber Incident Center</h1>
+                <p>Система учёта инцидентов информационной безопасности</p>
+            </div>
+
+            <button onclick="logout()" class="logout-btn">Выйти</button>
+        </header>
+
+        <section id="authSection" class="card auth-card">
+            <h2>Вход в систему</h2>
+
+            <input id="loginEmail" type="email" placeholder="Email">
+            <input id="loginPassword" type="password" placeholder="Пароль">
+
+            <button onclick="login()">Войти</button>
+
+            <hr>
+
+            <h3>Регистрация первого пользователя</h3>
+
+            <input id="regName" placeholder="ФИО">
+            <input id="regEmail" type="email" placeholder="Email">
+            <input id="regPassword" type="password" placeholder="Пароль">
+
+            <select id="regRole">
+                <option value="Manager">Manager</option>
+                <option value="Analyst">Analyst</option>
+            </select>
+
+            <button onclick="register()">Зарегистрироваться</button>
+        </section>
+
+        <main id="mainSection" class="hidden">
+            <section class="stats">
+                <div class="stat-card">
+                    <h3 id="totalIncidents">0</h3>
+                    <p>Инцидентов</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3 id="currentRole">-</h3>
+                    <p>Текущая роль</p>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>Добавить инцидент</h2>
+
+                <div class="form-grid">
+                    <select id="incidentType">
+                        <option value="Phishing">Phishing</option>
+                        <option value="Malware">Malware</option>
+                        <option value="DDoS">DDoS</option>
+                        <option value="Data Leak">Data Leak</option>
+                        <option value="Unauthorized Access">Unauthorized Access</option>
+                    </select>
+
+                    <input id="incidentDate" type="date">
+
+                    <textarea id="incidentDescription" placeholder="Описание инцидента"></textarea>
+                </div>
+
+                <button onclick="createIncident()">Добавить</button>
+            </section>
+
+            <section class="card">
+                <h2>Фильтрация инцидентов</h2>
+
+                <div class="filters">
+                    <input id="filterType" placeholder="Тип инцидента">
+                    <input id="filterDate" type="date">
+                    <button onclick="loadIncidents()">Фильтровать</button>
+                    <button onclick="clearFilters()">Очистить</button>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>Список инцидентов</h2>
+                <div id="incidentsList" class="incident-list"></div>
+            </section>
+
+            <section id="usersSection" class="card hidden">
+                <h2>Управление пользователями</h2>
+
+                <div class="form-grid">
+                    <input id="userName" placeholder="ФИО">
+                    <input id="userEmail" placeholder="Email">
+                    <input id="userPassword" type="password" placeholder="Пароль">
+
+                    <select id="userRole">
+                        <option value="Manager">Manager</option>
+                        <option value="Analyst">Analyst</option>
+                    </select>
+                </div>
+
+                <button onclick="createUser()">Добавить пользователя</button>
+
+                <hr>
+
+                <div class="filters">
+                    <input id="userSearch" placeholder="Поиск по имени или email">
+                    <select id="userRoleFilter">
+                        <option value="">Все роли</option>
+                        <option value="Manager">Manager</option>
+                        <option value="Analyst">Analyst</option>
+                    </select>
+                    <button onclick="loadUsers()">Найти</button>
+                </div>
+
+                <div id="usersList" class="user-list"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
