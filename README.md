@@ -1,63 +1,124 @@
 # Cyber Incident Center
-### Information Security Incident Management System
+### Система учёта и управления инцидентами информационной безопасности
 
-## About the Project
+## О проекте
 
-Cyber Incident Center is a web-based application designed to manage and monitor Information Security (IS) incidents.
+Cyber Incident Center — это веб-приложение для регистрации, учёта, просмотра и управления инцидентами информационной безопасности.
 
-The system provides a centralized platform for registering, tracking, filtering and managing security incidents. It also includes user management and role-based access control to ensure that users can only perform authorized operations.
+Система предназначена для централизованного управления инцидентами, возникающими в информационной инфраструктуре организации. Она позволяет сотрудникам регистрировать инциденты, отслеживать информацию о них, выполнять поиск и фильтрацию, а также управлять пользователями системы.
 
-## Features
+Особое внимание уделено безопасности приложения: реализована JWT-аутентификация и разграничение прав доступа в зависимости от роли пользователя.
 
-- **Incident Management:** Create, view, update and delete security incidents.
-- **User Management:** Add, edit and remove system users.
-- **JWT Authentication:** Secure authentication using JSON Web Tokens.
-- **Role-Based Access Control:** Two roles — Manager and Analyst.
-- **Incident Filtering:** Search incidents by type and date.
-- **User Filtering:** Search users by name, email and role.
-- **Pagination:** Display users in pages.
-- **Password Security:** Password hashing using BCrypt.
-- **Database Integration:** Store incidents and users using SQLite and Entity Framework Core.
+## Основные возможности
 
-## User Roles
+### 1. Управление инцидентами
+- Создание новых инцидентов информационной безопасности.
+- Просмотр списка всех зарегистрированных инцидентов.
+- Редактирование информации об инцидентах.
+- Удаление инцидентов.
+- Фильтрация по типу и дате.
+- Сохранение даты и описания каждого инцидента.
 
-| Role | Permissions |
+### 2. Управление пользователями
+- Добавление новых пользователей.
+- Редактирование информации пользователей.
+- Удаление пользователей.
+- Просмотр списка пользователей.
+- Поиск по имени и электронной почте.
+- Фильтрация по ролям.
+- Постраничный вывод пользователей (пагинация).
+
+### 3. Система безопасности
+- JWT-аутентификация.
+- Авторизация пользователей.
+- Разграничение доступа на основе ролей (RBAC).
+- Хеширование паролей с использованием BCrypt.
+- Защита API от неавторизованного доступа.
+- Ограничение операций в зависимости от прав пользователя.
+
+## Роли пользователей
+
+| Роль | Возможности |
 |---|---|
-| Manager | Full incident management and user administration |
-| Analyst | View incidents, apply filters and create incidents |
+| Manager | Полное управление инцидентами и пользователями |
+| Analyst | Просмотр, фильтрация и регистрация инцидентов |
 
-## Technology Stack
+## Используемые технологии
 
+**Backend:**
 - C#
 - ASP.NET Core Web API
 - Entity Framework Core
+
+**База данных:**
 - SQLite
-- JWT Authentication
+
+**Безопасность:**
+- JWT (JSON Web Token)
 - BCrypt
+- Role-Based Access Control (RBAC)
+
+**Frontend:**
 - HTML5
 - CSS3
 - JavaScript
 
-## Project Architecture
+## Структура проекта
 
-The application follows a structured architecture with separate layers for controllers, models, DTOs, database access and services.
+```text
+SecurityIncidentApi/
+│
+├── Controllers/
+│   ├── AuthController.cs
+│   ├── IncidentsController.cs
+│   └── UsersController.cs
+│
+├── Data/
+│   └── AppDbContext.cs
+│
+├── DTOs/
+│
+├── Models/
+│   ├── User.cs
+│   └── Incident.cs
+│
+├── Services/
+│   └── JwtService.cs
+│
+├── wwwroot/
+│   ├── index.html
+│   ├── style.css
+│   └── app.js
+│
+├── Program.cs
+└── appsettings.json
+```
 
-## Project Purpose
+## Цель проекта
 
-The main goal of this project is to demonstrate practical knowledge of backend development, database integration, authentication, authorization and information security principles.
+Цель проекта — разработка системы, которая демонстрирует применение современных технологий веб-разработки и практических принципов информационной безопасности.
 
-## Future Improvements
+Проект позволяет продемонстрировать навыки:
+- Разработки REST API.
+- Работы с реляционными базами данных.
+- Реализации аутентификации и авторизации.
+- Разграничения прав доступа.
+- Защиты пользовательских данных.
+- Разработки клиентской и серверной частей приложения.
 
-- Dashboard with incident statistics
-- Incident severity levels
-- Incident status tracking
-- Audit logs
-- Email notifications
-- PostgreSQL integration
-- Advanced security monitoring
+## Возможности дальнейшего развития
+
+- Добавление уровней критичности инцидентов.
+- Создание статистической панели мониторинга.
+- Ведение журнала действий пользователей (Audit Log).
+- Уведомления о новых инцидентах.
+- Интеграция с PostgreSQL.
+- Добавление экспорта отчётов.
+- Интеграция с SIEM-системами.
 
 ---
 
-**Project:** Cyber Incident Center  
-**Category:** Cybersecurity / Web Development  
-**Status:** Educational Project
+**Название:** Cyber Incident Center  
+**Категория:** Информационная безопасность / Веб-разработка  
+**Язык программирования:** C#  
+**Статус:** Учебный проект
